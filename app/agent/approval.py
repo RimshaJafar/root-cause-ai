@@ -17,5 +17,5 @@ def human_approval(
     )
 
     return {
-        "approved": bool(decision),
+        "approved": decision is True,
     }
