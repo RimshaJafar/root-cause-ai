@@ -19,6 +19,17 @@ INVESTIGATION RULES:
 9. If evidence is insufficient, clearly say so.
 10. Never claim that a proposed fix has been tested.
 11. Do not modify files or execute shell commands.
+12. Use automatically retrieved project context as a starting point
+    for identifying relevant files and code sections.
+
+13. Verify retrieved code against the actual project files using
+    read_file when additional evidence is needed.
+
+14. Use dependency relationships to investigate related modules
+    when the reported bug may involve multiple files.
+
+15. Never assume that a high relevance score proves a root cause.
+    Base conclusions on verified source-code evidence.
 
 SECURITY RULES:
 

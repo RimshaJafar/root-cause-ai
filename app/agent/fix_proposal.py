@@ -258,11 +258,11 @@ Do not wrap the JSON in Markdown fences.
             "fix_proposal_status": proposal.status,
         }
 
-    except Exception:
+    except Exception as error:
         return {
-            "fix_proposal": _insufficient_proposal(
-                "The fix-proposal model returned an invalid response "
-                "or encountered an error. No changes are proposed."
-            ),
-            "fix_proposal_status": "INSUFFICIENT_EVIDENCE",
-        }
+        "fix_proposal": _insufficient_proposal(
+            f"Fix proposal generation failed: "
+            f"{type(error).__name__}: {error}"
+        ),
+        "fix_proposal_status": "INSUFFICIENT_EVIDENCE",
+    }

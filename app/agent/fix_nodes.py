@@ -34,6 +34,7 @@ def generate_fix_proposal_node(
                 "suggested_tests": [],
                 "limitations": [str(error)],
             },
+            
         }
 
 

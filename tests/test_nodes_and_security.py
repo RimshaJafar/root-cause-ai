@@ -45,7 +45,7 @@ def test_evaluator_accepts_sufficient_decision(monkeypatch):
 
     monkeypatch.setattr(
         "app.agent.nodes.get_model",
-        lambda: fake_model,
+        lambda **kwargs: fake_model,
     )
 
     result = evaluate_evidence(evaluator_state())
@@ -76,7 +76,7 @@ def test_evaluator_rejects_invalid_decision(monkeypatch):
 
     monkeypatch.setattr(
         "app.agent.nodes.get_model",
-        lambda: fake_model,
+        lambda **kwargs: fake_model,
     )
 
     result = evaluate_evidence(evaluator_state())
